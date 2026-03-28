@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>الأناجيل الأربعة - شخصيات الصوم</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', 'Amiri', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            color: #2c3e4f;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        /* الواجهة الترحيبية */
+        .welcome-section {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            color: white;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .welcome-section h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .creator {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            opacity: 0.95;
+        }
+
+        .site-description {
+            font-size: 0.95rem;
+            max-width: 600px;
+            margin: 15px auto;
+            line-height: 1.7;
+        }
+
+        .click-btn {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: transform 0.3s, background 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .click-btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        /* صفحة الشخصيات */
+        .characters-page {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h2 {
+            font-size: 1.8rem;
+            color: #5a67d8;
+            margin-bottom: 8px;
+        }
+
+        .back-home {
+            display: inline-block;
+            background: #48bb78;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: background 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .back-home:hover {
+            background: #38a169;
+        }
+
+        /* بطاقات الشخصيات - متجاوبة */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .character-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .character-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .character-card h3 {
+            font-size: 1.5rem;
+            margin: 15px 0 8px;
+            color: #2d3748;
+        }
+
+        .character-card p {
+            padding: 0 15px 20px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* صفحة تفاصيل الشخصية */
+        .character-detail {
+            display: none;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .detail-container {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .detail-header h2 {
+            font-size: 1.8rem;
+            color: #5a67d8;
+        }
+
+        .back-btn {
+            background: #a0aec0;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 25px;
+            text-decoration: none;
+            transition: background 0.3s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            background: #718096;
+        }
+
+        .dialogue-section, .bible-section {
+            margin: 25px 0;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 18px;
+        }
+
+        .dialogue-section h3, .bible-section h3 {
+            font-size: 1.4rem;
+            color: #4a5568;
+            margin-bottom: 15px;
+            border-right: 4px solid #667eea;
+            padding-right: 12px;
+        }
+
+        .dialogue-content {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #2d3748;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .dialogue-line {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: 12px;
+            background: #fef9e6;
+        }
+
+        .speaker {
+            font-weight: bold;
+            color: #5a67d8;
+            font-size: 0.95rem;
+        }
+
+        .bible-content {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #2d3748;
+        }
+
+        .story-box {
+            background: #fff8e7;
+            padding: 18px;
+            border-radius: 18px;
+            margin: 15px 0;
+            border-right: 4px solid #ecc94b;
+        }
+
+        .story-box h4 {
+            font-size: 1.2rem;
+            color: #b7791f;
+            margin-bottom: 12px;
+        }
+
+        .lessons-box {
+            background: #e8f0fe;
+            padding: 18px;
+            border-radius: 18px;
+            margin: 15px 0;
+            border-right: 4px solid #4299e1;
+        }
+
+        .lessons-box h4 {
+            font-size: 1.2rem;
+            color: #2b6cb0;
+            margin-bottom: 12px;
+        }
+
+        .lessons-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lessons-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #cbd5e0;
+            font-size: 0.9rem;
+        }
+
+        .lessons-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bible-verse {
+            background: #edf2f7;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 12px 0;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+        }
+
+        /* آية للحفظ والصلاة - متجاوبة */
+        .verse-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 18px;
+            border-radius: 18px;
+            margin: 15px 0;
+            border-right: 4px solid #d97706;
+            text-align: center;
+        }
+
+        .verse-box h4 {
+            font-size: 1.2rem;
+            color: #92400e;
+            margin-bottom: 12px;
+        }
+
+        .verse-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #78350f;
+            line-height: 1.6;
+        }
+
+        .verse-reference {
+            margin-top: 8px;
+            color: #b45309;
+            font-size: 0.85rem;
+        }
+
+        .prayer-box {
+            background: linear-gradient(135deg, #d9f99d 0%, #bef264 100%);
+            padding: 18px;
+            border-radius: 18px;
+            margin: 15px 0;
+            border-right: 4px solid #4d7c0f;
+        }
+
+        .prayer-box h4 {
+            font-size: 1.2rem;
+            color: #365314;
+            margin-bottom: 12px;
+        }
+
+        .prayer-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #1e3a05;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #718096;
+            font-size: 0.8rem;
+        }
+
+        /* ======================================== */
+        /* تحسينات للهواتف المحمولة (Mobile First) */
+        /* ======================================== */
+
+        /* للهواتف الصغيرة (أقل من 480px) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .welcome-section {
+                padding: 35px 15px;
+                border-radius: 20px;
+            }
+
+            .welcome-section h1 {
+                font-size: 1.6rem;
+            }
+
+            .creator {
+                font-size: 0.95rem;
+            }
+
+            .site-description {
+                font-size: 0.85rem;
+            }
+
+            .click-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+
+            .page-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .back-home {
+                padding: 6px 16px;
+                font-size: 0.85rem;
+            }
+
+            .characters-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .character-img {
+                height: 170px;
+                font-size: 3.5rem;
+            }
+
+            .character-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .detail-container {
+                padding: 15px;
+                border-radius: 20px;
+            }
+
+            .detail-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .back-btn {
+                padding: 5px 14px;
+                font-size: 0.85rem;
+            }
+
+            .dialogue-section, .bible-section {
+                margin: 20px 0;
+                padding: 12px;
+            }
+
+            .dialogue-section h3, .bible-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .dialogue-content {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .dialogue-line {
+                margin: 12px 0;
+                padding: 8px;
+            }
+
+            .speaker {
+                font-size: 0.9rem;
+            }
+
+            .story-box, .lessons-box, .verse-box, .prayer-box {
+                padding: 15px;
+            }
+
+            .story-box h4, .lessons-box h4, .verse-box h4, .prayer-box h4 {
+                font-size: 1.1rem;
+            }
+
+            .verse-text {
+                font-size: 0.9rem;
+            }
+
+            .prayer-text {
+                font-size: 0.9rem;
+            }
+
+            .lessons-list li {
+                padding: 8px 0;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* للهواتف المتوسطة والتابلت (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .container {
+                padding: 12px;
+            }
+
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+
+            .characters-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .character-img {
+                height: 180px;
+            }
+
+            .detail-container {
+                padding: 25px;
+            }
+
+            .detail-header h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* للشاشات المتوسطة (769px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .characters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* للشاشات الكبيرة (أكثر من 1024px) */
+        @media (min-width: 1025px) {
+            .welcome-section h1 {
+                font-size: 3rem;
+            }
+            
+            .characters-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* تحسينات إضافية للشاشات الصغيرة جداً */
+        @media (max-width: 360px) {
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .dialogue-line {
+                padding: 8px;
+            }
+
+            .verse-text {
+                font-size: 0.85rem;
+            }
+
+            .prayer-text {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* تحسين للشاشات الأفقية على الهواتف */
+        @media (max-width: 850px) and (orientation: landscape) {
+            .characters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .character-img {
+                height: 150px;
+            }
+        }
+
+        /* تحسينات اللمس للهواتف */
+        @media (hover: none) and (pointer: coarse) {
+            .character-card:active {
+                transform: scale(0.98);
+                transition: transform 0.1s;
+            }
+            
+            .click-btn:active, .back-home:active, .back-btn:active {
+                transform: scale(0.97);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الواجهة الترحيبية -->
+        <div id="welcomePage" class="welcome-section">
+            <h1>✨ أهلاً بكم ✨</h1>
+            <div class="creator">منشئ هذا الموقع: بافلي هاني رشدي</div>
+            <div class="site-description">
+                هذا الموقع يعرض بحث عن الأناجيل الأربعة، وشخصيات آحاد الصوم:<br>
+                (الابن الضال - السامرية - المخلع - المولود أعمى)<br>
+                بالإضافة إلى حوار خيالي بين شخصيات كل قصة.
+            </div>
+            <button class="click-btn" onclick="showCharactersPage()">📖 اضغط هنا</button>
+        </div>
+
+        <!-- صفحة الشخصيات الرئيسية -->
+        <div id="charactersPage" class="characters-page">
+            <div class="page-header">
+                <button class="back-home" onclick="showWelcomePage()">🏠 العودة للرئيسية</button>
+                <h2>شخصيات آحاد الصوم</h2>
+                <p>اختر شخصية لتتعرف على الحوار الخيالي وبحث الإنجيل</p>
+            </div>
+            <div class="characters-grid">
+                <div class="character-card" onclick="showCharacterDetail('prodigal')">
+                    <div class="character-img">👨‍👦</div>
+                    <h3>الابن الضال</h3>
+                    <p>قصة التوبة والعودة إلى الآب</p>
+                </div>
+                <div class="character-card" onclick="showCharacterDetail('samaritan')">
+                    <div class="character-img">🚰</div>
+                    <h3>السامرية</h3>
+                    <p>قصة الماء الحي والخلاص</p>
+                </div>
+                <div class="character-card" onclick="showCharacterDetail('paralytic')">
+                    <div class="character-img">🛏️</div>
+                    <h3>المخلع</h3>
+                    <p>قصة الشفاء عند بركة بيت حسدا</p>
+                </div>
+                <div class="character-card" onclick="showCharacterDetail('blind')">
+                    <div class="character-img">👁️</div>
+                    <h3>المولود أعمى</h3>
+                    <p>قصة النور والبصيرة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تفاصيل الشخصية: الابن الضال -->
+        <div id="detailProdigal" class="character-detail">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <span class="back-btn" onclick="backToCharacters()">🔙 رجوع</span>
+                    <h2>👨‍👦 الابن الضال</h2>
+                </div>
+                <div class="dialogue-section">
+                    <h3>💬 حوار خيالي داخل القصة</h3>
+                    <div class="dialogue-content">
+                        <div class="dialogue-line">
+                            <span class="speaker">🎭 الراوي:</span> "بعد أن عاد الابن الضال إلى بيته، واستقبله أبوه بحفاوة، وأقيمت الوليمة، جاء الأخ الأكبر من الحقل..."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👨‍🌾 الأخ الأكبر:</span> "لماذا هذا الاحتفال؟ ها أنا أخدمك سنيناً عديدة، وأنت لم تعطني جدياً لأفرح. ولكن لما جاء ابنك هذا الذي أكل معاهدة زنا، ذبحت له العجل المسمن!"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👨‍🦳 الأب:</span> "يا بني، أنت معي في كل حين، وكل ما لي فهو لك. ولكن كان ينبغي أن نفرح ونسر، لأن أخاك هذا كان ميتاً فعاش، وكان ضالاً فوجد."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👦 الابن الضال:</span> "أبي، أنا لا أستحق أن أدعى ابناً. لقد أخطأت بحقي وبحق السماء."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👨‍🦳 الأب:</span> "يا ابني، كنت أنتظرك كل يوم. ابني هذا كان ميتاً فعاش، ضالاً فوجد. الحلة الأولى ألبستك، وخاتم السلطان في يدك. أنت ابني الحبيب!"</div>
+                    </div>
+                </div>
+                <div class="bible-section">
+                    <h3>📖 بحث الإنجيل</h3>
+                    <div class="bible-content">
+                        <div class="story-box">
+                            <h4>📖 قصة الابن الضال</h4>
+                            <p>كان لإنسان ابنان. طلب الابن الأصغر نصيبه من المال، فترك أباه وسافر إلى بلد بعيد. هناك بدد كل ماله بالعيش المسرف. وبعد أن أنفق كل شيء، حدث جوع شديد، فاضطر للعمل عند أحد أهلها يرعى الخنازير.</p>
+                            <p>رجع إلى نفسه وقال: سأقوم وأذهب إلى أبي وأقول له: أخطأت إلى السماء وأمامك. فقام وجاء إلى أبيه. وإذ كان لم يزل بعيداً، رآه أبوه فتحنن وركض ووقع على عنقه وقبّله.</p>
+                            <div class="bible-verse">
+                                <strong>✝️ موضع القصة:</strong> إنجيل لوقا 15: 11-32
+                            </div>
+                        </div>
+                        <div class="lessons-box">
+                            <h4>💡 الدروس المستفادة</h4>
+                            <ul class="lessons-list">
+                                <li><strong>١. محبة الآب الغافرة:</strong> الأب ركض نحو ابنه قبل أن يصل إليه.</li>
+                                <li><strong>٢. التوبة الحقيقية:</strong> الابن "رجع إلى نفسه" واعترف بخطيئته.</li>
+                                <li><strong>٣. الحرية الحقيقية:</strong> الحرية في بيت الأب أفضل من العبودية.</li>
+                                <li><strong>٤. الفرح بالعودة:</strong> فرح في السماء بخاطئ واحد يتوب.</li>
+                                <li><strong>٥. الله ينتظرنا:</strong> مهما ابتعدنا، الله ينتظر عودتنا.</li>
+                            </ul>
+                        </div>
+                        <div class="verse-box">
+                            <h4>📖 آية للحفظ</h4>
+                            <div class="verse-text">
+                                "فَقَامَ وَجَاءَ إِلَى أَبِيهِ. وَإِذْ كَانَ لَمْ يَزَلْ بَعِيدًا، رَآهُ أَبُوهُ فَتَحَنَّنَ، وَرَكَضَ وَوَقَعَ عَلَى عُنُقِهِ وَقَبَّلَهُ."
+                            </div>
+                            <div class="verse-reference">(لوقا 15: 20)</div>
+                        </div>
+                        <div class="prayer-box">
+                            <h4>🙏 صلاة مقترحة</h4>
+                            <div class="prayer-text">
+                                "أيها الآب السماوي، أعود إليك بتواضع مثل الابن الضال. استقبلني بحبك الغافر، وألبسني ثياب الخلاص. سامحني واجعلني ابناً صالحاً في بيتك. آمين."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تفاصيل الشخصية: السامرية -->
+        <div id="detailSamaritan" class="character-detail">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <span class="back-btn" onclick="backToCharacters()">🔙 رجوع</span>
+                    <h2>🚰 السامرية</h2>
+                </div>
+                <div class="dialogue-section">
+                    <h3>💬 حوار خيالي داخل القصة</h3>
+                    <div class="dialogue-content">
+                        <div class="dialogue-line">
+                            <span class="speaker">🎭 الراوي:</span> "عند بئر يعقوب، التقت السامرية برجل غريب..."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🚰 السامرية:</span> "كيف تطلب مني ماءً وأنت يهودي وأنا سامرية؟"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "لو كنت تعلمين عطية الله، لطلبتِ منه فأعطاك ماءً حياً."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🚰 السامرية:</span> "يا سيد، أعطني هذا الماء حتى لا أعطش!"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "اذهبي وادعي زوجك."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🚰 السامرية:</span> "ليس لي زوج."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "حسناً قلت، لأن لك خمسة أزواج."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🚰 السامرية:</span> "أرى أنك نبي. أنا أعلم أن مسيا يأتي."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "أنا الذي يكلمك هو."</div>
+                    </div>
+                </div>
+                <div class="bible-section">
+                    <h3>📖 بحث الإنجيل</h3>
+                    <div class="bible-content">
+                        <div class="story-box">
+                            <h4>📖 قصة السامرية</h4>
+                            <p>جاء يسوع إلى بئر يعقوب في السامرة. جاءت امرأة سامرية لتستقي ماء. طلب منها يسوع ماءً ليشرب، فتعجبت. قال لها عن الماء الحي، ثم كشف لها عن حياتها، فأدركت أنه نبي. ثم أعلن لها أنه المسيح. فتركت جرتها وركضت تخبر الناس.</p>
+                            <div class="bible-verse">
+                                <strong>✝️ موضع القصة:</strong> إنجيل يوحنا 4: 1-42
+                            </div>
+                        </div>
+                        <div class="lessons-box">
+                            <h4>💡 الدروس المستفادة</h4>
+                            <ul class="lessons-list">
+                                <li><strong>١. المسيح يكسر الحواجز:</strong> تحدث مع سامرية وخاطئة.</li>
+                                <li><strong>٢. العطش الحقيقي:</strong> الإنسان يبحث عن الله.</li>
+                                <li><strong>٣. الماء الحي:</strong> الروح القدس والحياة الأبدية.</li>
+                                <li><strong>٤. الشهادة:</strong> بعد الاختبار تصير مبشرة.</li>
+                                <li><strong>٥. السجود بالروح والحق:</strong> العبادة الحقيقية في القلب.</li>
+                            </ul>
+                        </div>
+                        <div class="verse-box">
+                            <h4>📖 آية للحفظ</h4>
+                            <div class="verse-text">
+                                "كُلُّ مَنْ يَشْرَبُ مِنْ هَذَا الْمَاءِ يَعْطَشُ أَيْضًا. وَأَمَّا مَنْ يَشْرَبُ مِنَ الْمَاءِ الَّذِي أُعْطِيهِ أَنَا فَلَنْ يَعْطَشَ إِلَى الأَبَدِ."
+                            </div>
+                            <div class="verse-reference">(يوحنا 4: 13-14)</div>
+                        </div>
+                        <div class="prayer-box">
+                            <h4>🙏 صلاة مقترحة</h4>
+                            <div class="prayer-text">
+                                "يا رب يسوع، أعطني من مائك الحي الذي يروي عطشي للأبد. اغفر خطاياي واجعلني شاهدة لك. آمين."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تفاصيل الشخصية: المخلع -->
+        <div id="detailParalytic" class="character-detail">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <span class="back-btn" onclick="backToCharacters()">🔙 رجوع</span>
+                    <h2>🛏️ المخلع</h2>
+                </div>
+                <div class="dialogue-section">
+                    <h3>💬 حوار خيالي داخل القصة</h3>
+                    <div class="dialogue-content">
+                        <div class="dialogue-line">
+                            <span class="speaker">🎭 الراوي:</span> "عند بركة بيت حسدا، كان رجل مريض منذ 38 سنة..."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "أتريد أن تبرأ؟"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🛏️ المخلع:</span> "يا سيد، ليس لي إنسان يلقيني في البركة."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "قم، احمل سريرك وامش."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🎭 الراوي:</span> "وفي الحال برئ الرجل، فحمل سريره ومشى."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👨‍⚖️ الفريسيون:</span> "إنه السبت! لا يحل لك أن تحمل سريرك!"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🛏️ المخلع:</span> "الذي أبرأني هو قال لي: احمل سريرك وامش."</div>
+                    </div>
+                </div>
+                <div class="bible-section">
+                    <h3>📖 بحث الإنجيل</h3>
+                    <div class="bible-content">
+                        <div class="story-box">
+                            <h4>📖 قصة المخلع</h4>
+                            <p>في أورشليم عند بركة بيت حسدا، كان هناك إنسان مريض منذ 38 سنة. رآه يسوع وقال له: "أتريد أن تبرأ؟" فقال المريض أنه ليس له إنسان. فقال له يسوع: "قم احمل سريرك وامش". ففي الحال برئ الرجل.</p>
+                            <div class="bible-verse">
+                                <strong>✝️ موضع القصة:</strong> إنجيل يوحنا 5: 1-18
+                            </div>
+                        </div>
+                        <div class="lessons-box">
+                            <h4>💡 الدروس المستفادة</h4>
+                            <ul class="lessons-list">
+                                <li><strong>١. قوة كلمة الله:</strong> قال كلمة واحدة فتم الشفاء.</li>
+                                <li><strong>٢. انتظار الإنسان:</strong> المساعد الحقيقي يأتي من الله.</li>
+                                <li><strong>٣. الإيمان والعمل:</strong> آمن وقام ومشى.</li>
+                                <li><strong>٤. الله يرى ضعفنا:</strong> رآه واختاره ليشفيه.</li>
+                                <li><strong>٥. السبت للإنسان:</strong> الرحمة تفوق الطقوس.</li>
+                            </ul>
+                        </div>
+                        <div class="verse-box">
+                            <h4>📖 آية للحفظ</h4>
+                            <div class="verse-text">
+                                "قَالَ لَهُ يَسُوعُ: قُمِ احْمِلْ سَرِيرَكَ وَامْشِ. فَفِي الْحَالِ بَرِئَ الإِنْسَانُ، فَحَمَلَ سَرِيرَهُ وَمَشَى."
+                            </div>
+                            <div class="verse-reference">(يوحنا 5: 8-9)</div>
+                        </div>
+                        <div class="prayer-box">
+                            <h4>🙏 صلاة مقترحة</h4>
+                            <div class="prayer-text">
+                                "يا رب يسوع، قل لي كلمتك الشافية: قم وامش. أعطني القوة لأحمل سريري وأمشي في طريقك. آمين."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- صفحة تفاصيل الشخصية: المولود أعمى -->
+        <div id="detailBlind" class="character-detail">
+            <div class="detail-container">
+                <div class="detail-header">
+                    <span class="back-btn" onclick="backToCharacters()">🔙 رجوع</span>
+                    <h2>👁️ المولود أعمى</h2>
+                </div>
+                <div class="dialogue-section">
+                    <h3>💬 حوار خيالي داخل القصة</h3>
+                    <div class="dialogue-content">
+                        <div class="dialogue-line">
+                            <span class="speaker">👥 التلاميذ:</span> "يا معلم، من أخطأ: هذا أم أبواه، حتى ولد أعمى؟"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "لا هذا أخطأ ولا أبواه، لكن لتظهر أعمال الله فيه."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">🎭 الراوي:</span> "صنع طيناً وطلى عينيه، وقال: اذهب اغتسل في بركة سلوام."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👁️ المولود أعمى:</span> "مضيت واغتسلت فأبصرت!"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👨‍⚖️ الفريسيون:</span> "أعطِ مجداً لله! نحن نعلم أن هذا الإنسان خاطئ."</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👁️ المولود أعمى:</span> "أعلم شيئاً واحداً: كنت أعمى والآن أبصر!"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">✝️ يسوع:</span> "أتؤمن بابن الله؟"</div>
+                        <div class="dialogue-line">
+                            <span class="speaker">👁️ المولود أعمى:</span> "أؤمن يا سيد!" وسجد له.</div>
+                    </div>
+                </div>
+                <div class="bible-section">
+                    <h3>📖 بحث الإنجيل</h3>
+                    <div class="bible-content">
+                        <div class="story-box">
+                            <h4>📖 قصة المولود أعمى</h4>
+                            <p>رأى يسوع إنساناً أعمى منذ ولادته. سأله التلاميذ إن كان أخطأ هو أم أبواه، فأجاب يسوع أن ذلك لتظهر أعمال الله فيه. صنع طيناً وطلى عينيه، وأمره أن يغتسل في بركة سلوام. فمضى واغتسل وأبصر.</p>
+                            <div class="bible-verse">
+                                <strong>✝️ موضع القصة:</strong> إنجيل يوحنا 9: 1-41
+                            </div>
+                        </div>
+                        <div class="lessons-box">
+                            <h4>💡 الدروس المستفادة</h4>
+                            <ul class="lessons-list">
+                                <li><strong>١. الألم ليس عقاباً:</strong> فرصة لظهور مجد الله.</li>
+                                <li><strong>٢. المسيح نور العالم:</strong> يفتح عيون العميان.</li>
+                                <li><strong>٣. شجاعة الشهادة:</strong> شهد للمسيح دون خوف.</li>
+                                <li><strong>٤. البصيرة الروحية:</strong> الفريسيون عميان روحياً.</li>
+                                <li><strong>٥. الإيمان يقود للسجود:</strong> آمن وسجد له.</li>
+                            </ul>
+                        </div>
+                        <div class="verse-box">
+                            <h4>📖 آية للحفظ</h4>
+                            <div class="verse-text">
+                                "أَجَابَ يَسُوعُ: لَا هَذَا أَخْطَأَ وَلَا أَبَوَاهُ، لَكِنْ لِتَظْهَرَ أَعْمَالُ اللهِ فِيهِ. مَا دُمْتُ فِي الْعَالَمِ فَأَنَا نُورُ الْعَالَمِ."
+                            </div>
+                            <div class="verse-reference">(يوحنا 9: 3-5)</div>
+                        </div>
+                        <div class="prayer-box">
+                            <h4>🙏 صلاة مقترحة</h4>
+                            <div class="prayer-text">
+                                "يا رب يسوع نور العالم، افتح عيني لأرى مجدك. أعطني شجاعة لأشهد لك: كنت أعمى والآن أبصر. آمين."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            ✝️ موقع بحثي عن شخصيات آحاد الصوم | إعداد: بافلي هاني رشدي | الأناجيل الأربعة ✝️
+        </footer>
+    </div>
+
+    <script>
+        function showCharactersPage() {
+            document.getElementById('welcomePage').style.display = 'none';
+            document.getElementById('charactersPage').style.display = 'block';
+            hideAllDetails();
+        }
+
+        function showWelcomePage() {
+            document.getElementById('welcomePage').style.display = 'block';
+            document.getElementById('charactersPage').style.display = 'none';
+            hideAllDetails();
+        }
+
+        function hideAllDetails() {
+            const details = ['detailProdigal', 'detailSamaritan', 'detailParalytic', 'detailBlind'];
+            details.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+        }
+
+        function showCharacterDetail(character) {
+            document.getElementById('charactersPage').style.display = 'none';
+            hideAllDetails();
+            
+            let detailId = '';
+            switch(character) {
+                case 'prodigal':
+                    detailId = 'detailProdigal';
+                    break;
+                case 'samaritan':
+                    detailId = 'detailSamaritan';
+                    break;
+                case 'paralytic':
+                    detailId = 'detailParalytic';
+                    break;
+                case 'blind':
+                    detailId = 'detailBlind';
+                    break;
+            }
+            const detailEl = document.getElementById(detailId);
+            if (detailEl) detailEl.style.display = 'block';
+            // scroll to top when opening detail
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToCharacters() {
+            hideAllDetails();
+            document.getElementById('charactersPage').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('welcomePage').style.display = 'block';
+            document.getElementById('charactersPage').style.display = 'none';
+            hideAllDetails();
+        });
+    </script>
+</body>
+</html>
